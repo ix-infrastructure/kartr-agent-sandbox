@@ -1,0 +1,26 @@
+name: PR check
+
+# Runs on every pull_request so we can validate the Kartr agent's
+# PR-flow smoke test: agent opens a PR → this workflow runs → agent
+# reads the result.
+#
+# Intentionally lightweight (just prints file counts) so the run
+# finishes fast and never breaks over benign content changes.
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Summarize PR contents
+        run: |
+          echo "::notice::PR files changed:"
+          git diff --name-status origin/${{ github.base_ref }}...HEAD
+          echo ""
+          echo "Total .md files in repo: $(find . -name '*.md' -type f | wc -l | tr -d ' ')"
+          echo "Total workflow files:    $(find .github/workflows -type f | wc -l | tr -d ' ')"

@@ -1,0 +1,27 @@
+name: Kartr agent-workflow smoke test
+
+# Purpose: minimum-viable workflow the Kartr GitHub App can trigger via
+# `workflow_dispatch` to confirm the App's Workflows:write permission
+# grants the same capability the classic OAuth `workflow` scope did.
+#
+# Runs instantly, does nothing meaningful, exits 0. If Kartr can trigger
+# this run, the permission model is right.
+
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Optional note from the agent that fired the dispatch"
+        required: false
+        default: "smoke test"
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Announce
+        run: |
+          echo "::notice::Kartr smoke test firing — note: ${{ github.event.inputs.note }}"
+          echo "actor:      ${{ github.actor }}"
+          echo "trigger:    ${{ github.event_name }}"
+          echo "ref:        ${{ github.ref }}"

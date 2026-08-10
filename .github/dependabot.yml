@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # No application package manager in this repo, so the pinned GitHub Actions in
+  # .github/workflows are the only ecosystem to keep current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

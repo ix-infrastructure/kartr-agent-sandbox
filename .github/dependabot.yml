@@ -1,4 +1,7 @@
 version: 2
+# Checked against the repo tree: no application manifest exists (the repo is a
+# README plus 2 workflows), so the pinned GitHub Actions are the only surface.
+# That surface is thin -- smoke.yml has no `uses:` at all.
 updates:
   # No application package manager in this repo, so the pinned GitHub Actions in
   # .github/workflows are the only ecosystem to keep current.
